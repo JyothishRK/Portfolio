@@ -117,6 +117,7 @@ export const project = {
   stack: ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'MCP'],
   links: [
     { label: 'Open app', href: 'https://safespend-1.onrender.com' },
+    { label: 'Add to Claude', href: 'https://claude.ai/directory/safespend' },
     { label: 'GitHub', href: 'https://github.com/JyothishRK/SafeSpend' },
   ],
 } as const;
