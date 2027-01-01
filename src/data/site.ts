@@ -104,19 +104,32 @@ export const timeline: Stop[] = [
 ];
 
 export const project = {
-  name: 'Task Hub',
-  date: 'Nov 2025',
-  tagline: 'AI-augmented task manager',
+  name: 'SafeSpend',
+  date: 'Jul 2026 - Present',
+  tagline: 'Your month, in one number',
   summary:
-    'A full-stack platform where a natural-language assistant creates, updates, lists and summarizes tasks for you.',
+    'A budget app that tells you what you can safely spend today. Tell Claude what you bought and the number updates.',
   features: [
-    '10+ REST endpoints behind JWT authentication',
-    'Calendar scheduling',
-    'Analytics dashboard',
-    'Groq-powered natural-language assistant',
+    'Published in the Claude connector directory',
+    'MCP server with 13 tools, behind OAuth 2.1 with PKCE',
+    'Offline-first web app that syncs when you reconnect',
   ],
-  stack: ['Next.js', 'Node.js', 'Express', 'MongoDB'],
+  stack: ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'MCP'],
+  links: [
+    { label: 'Open app', href: 'https://safespend-1.onrender.com' },
+    { label: 'GitHub', href: 'https://github.com/JyothishRK/SafeSpend' },
+  ],
 } as const;
+
+export const moreProjects = [
+  {
+    name: 'Perch',
+    date: 'Nov 2026',
+    tagline: 'Turns a spare Android phone into a desk display',
+    stack: ['Kotlin', 'Jetpack Compose'],
+    href: 'https://github.com/JyothishRK/perch',
+  },
+] as const;
 
 export const skills: SkillGroup[] = [
   { label: 'Languages', items: ['JavaScript', 'Python', 'Java', 'SQL', 'C++'] },

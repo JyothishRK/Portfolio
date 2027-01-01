@@ -1,11 +1,11 @@
 ---
-import { project } from '../data/site';
+import { moreProjects, project } from '../data/site';
 ---
 
 <section class="work wrap" id="work" aria-labelledby="work-title">
   <div class="section-head">
     <h2 id="work-title">Selected work</h2>
-    <span class="mono">Side project</span>
+    <span class="mono">Side projects</span>
   </div>
 
   <article class="project" data-reveal="children">
@@ -27,8 +27,31 @@ import { project } from '../data/site';
           <li class="mono">{tech}</li>
         ))}
       </ul>
+      <p class="links">
+        {project.links.map((link) => (
+          <a href={link.href} rel="noopener">
+            {link.label} <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </p>
     </div>
   </article>
+
+  <ul class="more" data-reveal="children">
+    {moreProjects.map((item) => (
+      <li>
+        <a href={item.href} rel="noopener">
+          <span class="mono when">{item.date}</span>
+          <h3 class="name">{item.name}</h3>
+          <span class="what">{item.tagline}</span>
+          <span class="mono with">{item.stack.join(' · ')}</span>
+          <span class="arrow" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
 </section>
 
 <style>
@@ -46,7 +69,7 @@ import { project } from '../data/site';
     color: var(--faint);
   }
 
-  h3 {
+  .lead h3 {
     margin-top: 14px;
     font-size: clamp(60px, 10vw, 168px);
     font-weight: 500;
@@ -89,7 +112,74 @@ import { project } from '../data/site';
     border-radius: 60px;
   }
 
+  .links {
+    display: flex;
+    gap: 28px;
+    margin-top: 30px;
+    font-size: 18px;
+  }
+
+  .links a {
+    color: var(--accent);
+  }
+
+  .links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  .more {
+    margin-top: clamp(56px, 9vh, 110px);
+    border-top: 1px solid var(--line);
+  }
+
+  .more li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .more a {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    padding: 26px 40px 26px 0;
+  }
+
+  .when,
+  .with {
+    color: var(--faint);
+  }
+
+  .name {
+    font-size: clamp(28px, 3vw, 46px);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    transition: color 0.3s;
+  }
+
+  .what {
+    color: var(--muted);
+  }
+
+  .arrow {
+    position: absolute;
+    top: 26px;
+    right: 0;
+    font-size: 22px;
+  }
+
+  .more a:hover .name,
+  .more a:hover .arrow {
+    color: var(--accent);
+  }
+
   @media (min-width: 900px) {
+    .more a {
+      grid-template-columns: 0.4fr 1.1fr 1.3fr 0.8fr;
+      align-items: baseline;
+      gap: 30px;
+    }
+
     .project {
       grid-template-columns: 1.15fr minmax(0, 0.85fr);
       align-items: end;
